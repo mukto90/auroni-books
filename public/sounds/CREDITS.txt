@@ -1,0 +1,9 @@
+turn-1.mp3
+  "Turning a page" by planish (pdsounds.org), public domain
+  https://commons.wikimedia.org/wiki/File:Turning_a_page.ogg
+
+turn-2, turn-3, grab, cover-open, cover-close, place
+  "RPG sounds" by Kenney Vleugels (kenney.nl), CC0
+  https://opengameart.org/content/50-rpg-sound-effects
+
+Clips were trimmed, filtered and made louder.

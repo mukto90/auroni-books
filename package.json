@@ -1,0 +1,16 @@
+{
+  "name": "auroni-books",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "pages": "bash scripts/render-pages.sh",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource/baloo-da-2": "^5.3.1",
+    "astro": "^7.4.1",
+    "three": "^0.187.0"
+  }
+}
