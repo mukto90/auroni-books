@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "pages": "bash scripts/render-pages.sh",
+    "audio": "python3 scripts/make-audio.py",
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview"

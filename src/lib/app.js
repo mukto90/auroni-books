@@ -1,6 +1,7 @@
 import { books } from '../data/books.js';
 import { Book3D } from './book3d.js';
 import { sound } from './sound.js';
+import { Narrator } from './narrator.js';
 import { TOOLS, SIZES } from './ink.js';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
@@ -19,6 +20,7 @@ const preview = $('preview');
 const resume = $('resume');
 const palette = $('palette');
 const clearButton = $('clear');
+const narrator = new Narrator($('read'));
 
 let current = null; // { book, view }
 let flight = null; // the animation of a book leaving the shelf
@@ -130,6 +132,7 @@ function resetClear() {
 /* ---------- shelf ---------- */
 
 function showShelf() {
+  narrator.close();
   setDrawing(false);
   current?.view.destroy();
   current = null;
@@ -200,6 +203,7 @@ function paintSlider() {
 }
 
 function openBook(book) {
+  narrator.close();
   setDrawing(false);
   current?.view.destroy();
   current = null;
@@ -249,6 +253,8 @@ function openBook(book) {
         $('prev').disabled = state.face <= 0;
         $('next').disabled = state.turned >= state.leaves;
         saveBookmark(book.id, state.face);
+        // the first call comes before the book is ready; it is shown below
+        if (current) narrator.show(book, current.view);
         resetClear();
         showUndo();
         hint.classList.remove('alert');
@@ -264,6 +270,7 @@ function openBook(book) {
     });
     first = false;
     current = { book, view };
+    narrator.show(book, view);
     sound.thump();
   } catch (error) {
     console.error(error);
@@ -385,7 +392,7 @@ slider.addEventListener('pointercancel', hidePreview);
 
 const showMute = () => $('mute').classList.toggle('muted', sound.muted);
 $('mute').addEventListener('click', () => {
-  sound.toggle();
+  if (sound.toggle()) narrator.stop();
   showMute();
 });
 showMute();

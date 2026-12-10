@@ -20,6 +20,7 @@ const STACK = 0.11; // thickness of all pages together
 const SHUT = STACK + 0.033; // thickness of the closed book
 const CURL = 0.12; // radius of the page curl
 const MAX_ZOOM = 4;
+const MARKS = 8; // most lines of text highlighted at once
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, k) => a + (b - a) * k;
@@ -84,6 +85,7 @@ const vertexShader = /* glsl */ `
 
 const fragmentShader = /* glsl */ `
   #define HALF_TURN 3.14159265
+  uniform vec4 uMarks[${MARKS}]; // highlighted areas: left, bottom, width, height
   uniform int uKind;
   uniform sampler2D map, backMap, ink, backInk;
   uniform float uHard, uAngle, uFold, uR, uShade, uHalfH;
@@ -103,6 +105,12 @@ const fragmentShader = /* glsl */ `
     vec4 backMark = texture2D(backInk, vec2(1.0 - vUv.x, vUv.y));
     vec4 drawn = front ? mark : backMark; // premultiplied alpha
     col *= 1.0 - drawn.a + drawn.rgb;
+    for (int i = 0; i < ${MARKS}; i++) {
+      vec4 m = uMarks[i];
+      vec2 q = vUv - m.xy;
+      // a yellow highlighter: the paper turns yellow and the print stays dark
+      if (m.z > 0.0 && q.x >= 0.0 && q.y >= 0.0 && q.x <= m.z && q.y <= m.w) col *= vec3(1.0, 0.88, 0.3);
+    }
 
     vec3 n = normalize(front ? vNormal3 : -vNormal3);
     vec3 light = normalize(vec3(-0.35, 0.45, 0.82));
@@ -193,6 +201,7 @@ export class Book3D {
     this.cache = new PageCache(pageUrl);
     this.ink = new Ink(book.id, book.aspect, onInk);
     this.pen = null; // set while drawing: { tool, color, size }
+    this.marked = null; // text being read aloud: { face, rects }
     this.endFront = endpaperTexture('front', book.aspect, book.color);
     this.endBack = endpaperTexture('back', book.aspect, book.color);
 
@@ -280,6 +289,7 @@ export class Book3D {
           backMap: { value: this.cache.blank },
           ink: { value: this.ink.blank },
           backInk: { value: this.ink.blank },
+          uMarks: { value: Array.from({ length: MARKS }, () => new THREE.Vector4()) },
         },
       });
       const geometry = new THREE.PlaneGeometry(W, H, segX, segY).translate(offsetX, 0, 0);
@@ -555,6 +565,11 @@ export class Book3D {
       this.turn.landSide = side;
       this.flurry = null;
     }
+  }
+
+  /** Highlight areas of one page, as [left, top, width, height] shares of it. */
+  highlight(face, rects) {
+    this.marked = rects ? { face, rects } : null;
   }
 
   /* ---------- drawing ---------- */
@@ -833,6 +848,13 @@ export class Book3D {
       mesh.material.uniforms.ink.value = this.ink.texture(front);
       mesh.material.uniforms.backInk.value = this.ink.texture(back ?? front);
     };
+    for (const [mesh, face] of [[this.leftPage, leftFace], [this.rightPage, rightFace]]) {
+      const rects = this.marked?.face === face ? this.marked.rects : [];
+      mesh.material.uniforms.uMarks.value.forEach((mark, i) => {
+        const [x, y, w, h] = rects[i] ?? [0, 0, 0, 0];
+        mark.set(x, 1 - y - h, w, h); // rects are measured from the top of the page
+      });
+    }
     set(this.leftPage, leftLeaves > 0, leftFace);
     set(this.rightPage, rightLeaves > 0, rightFace);
     set(this.sheet, !!t, t && t.leaf * 2, t && t.leaf * 2 + 1);

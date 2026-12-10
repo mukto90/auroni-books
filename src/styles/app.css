@@ -567,12 +567,23 @@ h1 span {
 }
 
 #mute .off,
-#mute.muted .on {
+#mute.muted .on,
+#read .off,
+#read.playing .on {
   display: none;
 }
 
-#mute.muted .off {
+#mute.muted .off,
+#read.playing .off {
   display: block;
+}
+
+.btn[hidden] {
+  display: none;
+}
+
+#read.playing {
+  background: linear-gradient(#ffe27a, #ffc53d);
 }
 
 .arrow {
@@ -992,12 +1003,26 @@ h1 span {
   .dock {
     display: grid;
     grid-template-columns: auto 1fr auto;
-    gap: 6px 10px;
+    gap: 6px;
     border-radius: 20px;
   }
 
   .scrub {
     grid-area: 1 / 1 / 2 / 4;
+  }
+
+  .dock .group {
+    gap: 6px;
+  }
+
+  .dock .btn {
+    min-width: 40px;
+    padding: 0 8px;
+  }
+
+  .dock #label {
+    min-width: 0;
+    font-size: 0.85rem;
   }
 
   #hint {

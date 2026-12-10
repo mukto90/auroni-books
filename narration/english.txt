@@ -1,0 +1,907 @@
+# What the voice says on each page of the English book, in reading order.
+# Rebuild after editing:  npm run audio
+#
+#   @7                      PDF page number
+#   Printed words           found on the page, highlighted and read
+#   Printed words :: Said   highlight the first, say the second
+#   [x,y,w,h] :: Said       highlight this area (page is 595 wide, 782 tall)
+#   ^ Said                  highlight the lesson heading
+#   ~x,y Printed words      when the words appear twice, take the one near x,y
+#   {a}                     the name of a letter
+
+@6
+Unit - 1 :: Unit 1.
+Greetings and Farewells
+
+@7
+^ Lesson 1. Good Morning.
+What do you see in the picture? Who are they?
+Listen and repeat in chorus, then in small groups, and individually.
+Good morning, good morning.
+How are you? How are you?
+~120,395 I am fine. Thank you.
+~120,418 I am fine. Thank you.
+Look, listen and repeat.
+~230,508 Good morning.
+~380,508 Good morning.
+
+@8
+^ Lesson 1. Good Morning.
+Say in pairs.
+[180,172,108,18] :: Good morning.
+[390,180,106,18] :: Good morning.
+[281,224,106,18] :: Good morning.
+[188,289,106,18] :: Good morning.
+~70,498 Say in pairs.
+[194,528,106,17] :: Good morning.
+[318,540,104,17] :: Good morning.
+
+@9
+^ Lesson 2. Good Morning.
+Look, listen and say.
+[305,104,94,33] :: Good morning, students.
+~455,128 Good morning, teacher.
+~80,283 Look, listen and say.
+[280,313,104,33] :: Good morning, Tuly.
+[405,303,102,33] :: Good morning, teacher.
+[428,348,102,33] :: Good morning, teacher.
+[273,417,106,32] :: Good morning, Rafi.
+Say in pairs.
+[150,536,96,31] :: Good morning, Kaiser.
+[260,537,90,31] :: Good morning, Monika.
+[153,649,96,31] :: Good morning, Mala.
+[260,653,92,31] :: Good morning, Arina.
+
+@10
+^ Lesson 3. How Are You?
+~180,112 Listen and say. Work in pairs.
+Hello, Raju.
+Hello, Sheela.
+~180,286 Listen and say. Work in pairs.
+How are you, Alam?
+~340,325 I am fine. Thank you. And you?
+[143,360,86,17] :: Fine, thanks.
+Look, listen, repeat and say.
+Hello, Shihab. How are you?
+[195,575,74,34] :: I am fine. Thanks.
+[385,577,143,33] :: I am fine. Thank you. How are you, teacher?
+
+@11
+^ Lesson 3. How Are You?
+Listen and say in pairs.
+Hello, Sakib.
+Hello, Sara.
+[170,301,85,18] :: How are you?
+I am fine. Thank you. And you?
+[207,360,84,19] :: Fine, thanks.
+
+@12
+^ Lesson 4. How Are You?
+Look, listen and say.
+[298,128,90,33] :: Hello, Rita. How are you?
+~340,185 I am fine. Thank you. And you?
+[310,235,80,33] :: I am fine too. Thanks.
+Listen and say the missing words.
+Good morning, teacher. are you? :: Good morning, teacher. Blank, are you?
+[247,421,68,51] :: I am fine. Thank, blank. And you?
+~165,500 I am fine too. you. :: I am fine too. Blank, you.
+Say the missing words in the dialogue between Shihab and Rita.
+[250,596,98,35] :: Hello, Shihab. How are, blank?
+[368,593,78,56] :: I am, blank. Thank you. And, blank?
+~300,675 I am fine Thanks. :: I am fine, blank. Thanks.
+
+@13
+^ Lesson 5. Goodbye.
+Look, Listen and say.
+[301,98,110,33] :: Goodbye, students. It's time to go.
+~470,125 Goodbye, teacher.
+Say in pairs.
+[163,310,82,17] :: Goodbye, Runa.
+[262,299,100,17] :: Goodbye, teacher.
+[292,327,98,17] :: Goodbye, teacher.
+Goodbye, Ratan.
+~130,485 Say in pairs.
+[285,491,118,17] :: Goodbye, teacher.
+[328,532,100,17] :: Goodbye, Toma.
+~130,600 Say in pairs.
+[125,633,70,17] :: Bye, Ranu.
+[220,633,88,17] :: Bye bye, Robi.
+
+@14
+^ Lesson 6. Two Little Blackbirds.
+What do you see in the two pictures?
+Listen and repeat in chorus with appropriate gestures.
+~340,165 Two Little Blackbirds :: Two Little Blackbirds.
+~330,223 Two little blackbirds
+Sitting on a wall.
+One called Peter,
+One called Paul.
+Fly away, Peter.
+Fly away, Paul.
+Goodbye, Peter,
+Goodbye, Paul.
+Repeat after your teacher in pairs.
+[76,523,119,17] :: Two little blackbirds.
+[260,523,118,17] :: Two little blackbirds.
+[397,522,96,17] :: Sitting on a wall.
+[93,574,97,16] :: Sitting on a wall.
+
+@15
+^ Lesson 6. Two Little Blackbirds.
+Chain drill. Recite in groups.
+[145,140,70,35] :: First line.
+[222,140,70,35] :: Second line.
+[292,140,70,35] :: Third line.
+[362,140,70,35] :: Fourth line.
+Listen and respond.
+Teacher: Good morning, (S1). :: Teacher: Good morning, student one.
+How are you? :: Student two: How are you?
+Thank And you? :: Student three: blank. Thank, blank. And you?
+Fine :: Student two: Fine, blank.
+Lana: Goodbye, Mahi :: Lana: Goodbye, Mahi.
+Mahi: :: Mahi: blank.
+
+@16
+Unit - 2 :: Unit 2.
+The Alphabet and Numbers
+
+@17
+^ Lesson 1. The Alphabet Song.
+Listen and sing.
+[85,140,400,32] :: {a}, {b}, {c}, {d}, {e}, {f}, {g}.
+[85,185,400,32] :: {h}, {i}, {j}, {k}, {l}, {m}, {n}, {o}, {p}.
+[85,232,400,32] :: {l}, {m}, {n}, {o}, {p}, {q}, {r}, {s}, {t}.
+[85,278,400,32] :: {u}, {v}, {w}, {x}, {y}, {z}.
+[85,323,400,32] :: {x}, {y}, {z}. Oh, dear me!
+[85,368,400,32] :: When shall I learn my {a} {b} {c}?
+Sing 'The Alphabet Song' in groups. :: Sing the alphabet song in groups.
+Look at the letters. Listen and repeat.
+
+@18
+^ Lesson 1. The Alphabet Song.
+Look and trace.
+
+@19
+^ Lesson 2. {a}, and {b}.
+Look at the picture. Say the names of the things.
+Look, listen and say.
+[63,496,475,48] :: Ant. Small {a}. Ant. Capital {a}.
+[63,546,475,50] :: Apple. Small {a}. Apple. Capital {a}.
+[63,615,475,50] :: Bat. Small {b}. Bat. Capital {b}.
+[63,667,475,50] :: Ball. Small {b}. Ball. Capital {b}.
+
+@20
+^ Lesson 2. {a}, and {b}.
+Listen, say and read.
+[80,135,60,42] :: Small {a}.
+[150,135,60,42] :: Capital {a}.
+[225,135,60,42] :: Small {b}.
+[295,135,60,42] :: Capital {b}.
+Trace in the air. Trace and write.
+Read and match the small and capital letters.
+
+@21
+^ Lesson 2. {a}, and {b}.
+[83,106,435,46] :: Look at the pictures. Write the first letter of each word in both the small and capital forms in the given boxes.
+Project: Letter craft.
+See the pictures and make your own fun letters.
+
+@22
+^ Lesson 3. {c}, and {d}.
+Look at the picture in pairs. Say the names of the things that you see.
+Look, listen and say.
+[63,500,473,49] :: Cat. Small {c}. Cat. Capital {c}.
+[63,551,473,49] :: Cow. Small {c}. Cow. Capital {c}.
+[63,620,473,49] :: Dog. Small {d}. Dog. Capital {d}.
+[63,671,473,49] :: Duck. Small {d}. Duck. Capital {d}.
+
+@23
+^ Lesson 3. {c}, and {d}.
+Listen, say and read.
+[75,132,55,42] :: Small {c}.
+[145,132,55,42] :: Capital {c}.
+[215,132,55,42] :: Small {d}.
+[282,132,55,42] :: Capital {d}.
+Trace in the air. Trace and write.
+Read and match the small and capital letters.
+
+@24
+^ Lesson 3. {c}, and {d}.
+Look at the picture.
+Write the first letter to say the name of each animal or object in the picture.
+Project: Letter craft.
+See the pictures and make your own fun letters.
+
+@25
+^ Lesson 4. Numbers one and two.
+What do you see in the picture?
+Look, listen and say. Read the numbers.
+[65,540,470,65] :: One.
+[65,625,470,75] :: Two.
+
+@26
+^ Lesson 4. Numbers one and two.
+Trace in the air. Trace and write.
+Count the number of animals in each picture and write the numbers in the small box.
+
+@27
+^ Lesson 5. Two Little Hands.
+Look, listen and say.
+~300,162 Two Little Hands :: Two Little Hands.
+~295,210 Two little hands to
+Clap, clap, clap
+Two little legs go
+Tap, tap, tap
+Two little eyes are
+Open wide
+One little head goes
+Side to side.
+Recite and act out the rhyme.
+
+@28
+^ Lesson 6. {e}, and {f}.
+Look at the picture. Say the names of the things that you see.
+Look, listen and say.
+[63,496,470,48] :: Egg. Small {e}. Egg. Capital {e}.
+[63,546,470,50] :: Eagle. Small {e}. Eagle. Capital {e}.
+[63,615,470,49] :: Fish. Small {f}. Fish. Capital {f}.
+[63,665,470,50] :: Frog. Small {f}. Frog. Capital {f}.
+
+@29
+^ Lesson 6. {e}, and {f}.
+Listen, say and read.
+[90,132,55,40] :: Small {e}.
+[160,132,55,40] :: Capital {e}.
+[255,132,45,40] :: Small {f}.
+[335,132,50,40] :: Capital {f}.
+Trace in the air. Trace and write.
+Read and match the small and capital letters.
+
+@30
+^ Lesson 6. {e}, and {f}.
+Look and say what you see in the pictures. Write the missing letter to make a word (for the object). Now, say the missing letter. :: Look and say what you see in the pictures. Write the missing letter to make a word. Now, say the missing letter.
+Game: Close your eyes. Touch and feel one wooden/plastic letter. Guess and say which letter it is. Now, open your eyes and write the letter. :: Game. Close your eyes. Touch and feel one wooden or plastic letter. Guess and say which letter it is. Now, open your eyes and write the letter.
+
+@31
+^ Lesson 7. Numbers three and four.
+What do you see in the picture?
+Look, listen and say. Read the numbers.
+[75,525,455,85] :: Three.
+[75,645,455,72] :: Four.
+
+@32
+^ Lesson 7. Numbers three and four.
+Trace in the air. Trace and write.
+Count and write the number of petals in each flower.
+Let us draw things from numbers. Follow the clues given below.
+Draw, colour and display the pictures in your classroom.
+
+@33
+^ Lesson 8. Counting Cats.
+Look, listen and say.
+~290,153 Counting Cats :: Counting Cats.
+1 cat, 2 cats. :: One cat, two cats.
+Brown cat, white cat.
+3 cats, 4 cats. :: Three cats, four cats.
+Black cat, red cat.
+Count the cats in front of the door.
+[100,478,240,42] :: One, two, three, four.
+Recite and act out the rhyme.
+
+@34
+^ Lesson 9. {g}, and {h}.
+Look at the picture. Say the names of the things.
+Look, listen and say.
+[63,496,470,48] :: Goat. Small {g}. Goat. Capital {g}.
+[63,546,470,49] :: Girl. Small {g}. Girl. Capital {g}.
+[63,613,470,49] :: Hen. Small {h}. Hen. Capital {h}.
+[63,664,470,49] :: Home. Small {h}. Home. Capital {h}.
+
+@35
+^ Lesson 9. {g}, and {h}.
+Listen, say and read.
+[80,126,50,40] :: Small {g}.
+[155,126,55,40] :: Capital {g}.
+[250,126,50,40] :: Small {h}.
+[330,126,50,40] :: Capital {h}.
+Trace in the air. Trace and write.
+Read and match the small and capital letters.
+
+@36
+^ Lesson 9. {g}, and {h}.
+Write the letters that come before and after the letter given in each box below. Read and share with your partner.
+Project: Letter craft.
+See the pictures and make your own fun letters.
+
+@37
+^ Lesson 10. Numbers five and six.
+Look at the picture. Count the birds and rail coaches.
+Look, listen and say. Read the numbers.
+[65,548,470,58] :: Five.
+[65,655,470,58] :: Six.
+
+@38
+^ Lesson 10. Numbers five and six.
+Trace in the air. Trace and write.
+[84,437,440,34] :: Count the number of things or objects in each picture and write the number in the next box.
+
+@39
+^ Lesson 11. {i}, and {j}.
+Look at the picture in pairs.
+Say the names of the things and the figures that you see.
+Look, listen and say.
+[63,494,470,50] :: Insects. Small {i}. Insects. Capital {i}.
+[63,546,470,49] :: Ice. Small {i}. Ice. Capital {i}.
+[63,613,470,49] :: Jug. Small {j}. Jug. Capital {j}.
+[63,664,470,49] :: Jeep. Small {j}. Jeep. Capital {j}.
+
+@40
+^ Lesson 11. {i}, and {j}.
+Listen, say and read.
+[85,132,35,40] :: Small {i}.
+[150,132,45,40] :: Capital {i}.
+[250,132,40,40] :: Small {j}.
+[335,132,45,40] :: Capital {j}.
+Trace in the air. Trace and write.
+Read and match the small and capital letters.
+
+@41
+^ Lesson 11. {i}, and {j}.
+Say what you see in each picture. Write the first letter of that word in both the small and capital forms in the given boxes.
+Project: Letter craft.
+See the pictures and make your own fun letters.
+
+@42
+^ Lesson 12. Numbers seven and eight.
+What do you see in the picture?
+Look, listen and say. Read the numbers.
+[65,558,470,75] :: Seven.
+[65,653,470,68] :: Eight.
+
+@43
+^ Lesson 12. Numbers seven and eight.
+Trace in the air. Trace and write.
+[82,415,452,18] :: Count the objects that you see in each picture. Match with the numbers.
+
+@44
+^ Lesson 13. {k}, and {l}.
+Look at the picture. Say the names of the things and the objects that you see.
+Look, listen and say.
+[92,508,440,47] :: Kite. Small {k}. Kite. Capital {k}.
+[92,556,440,47] :: Kingfisher. Small {k}. Kingfisher. Capital {k}.
+[92,620,440,46] :: Lotus. Small {l}. Lotus. Capital {l}.
+[92,668,440,46] :: Leaf. Small {l}. Leaf. Capital {l}.
+
+@45
+^ Lesson 13. {k}, and {l}.
+Listen, say and read.
+[85,130,40,40] :: Small {k}.
+[150,130,45,40] :: Capital {k}.
+[240,130,30,40] :: Small {l}.
+[310,130,40,40] :: Capital {l}.
+Trace in the air. Trace and write.
+Read and match the small and capital letters.
+
+@46
+^ Lesson 13. {k}, and {l}.
+Game: Close your eyes. Touch and feel each of the wooden/ plastic letters k / K and l / L. Guess and say which letter it is. Now, open your eyes and write the letter. :: Game. Close your eyes. Touch and feel each of the wooden or plastic letters {k} and {l}. Guess and say which letter it is. Now, open your eyes and write the letter.
+Look at the pictures. Listen and say the name of the objects that you see. Match a picture with the first letter of its name. Share with your partner.
+
+@47
+^ Lesson 14. {m}, and {n}.
+Look at the picture. Say the names of the things and the objects that you see.
+Look, listen and say.
+[92,498,440,45] :: Moon. Small {m}. Moon. Capital {m}.
+[92,545,440,45] :: Mango. Small {m}. Mango. Capital {m}.
+[92,608,440,45] :: Net. Small {n}. Net. Capital {n}.
+[92,657,440,46] :: Nest. Small {n}. Nest. Capital {n}.
+
+@48
+^ Lesson 14. {m}, and {n}.
+Listen, say and read.
+[90,132,42,36] :: Small {m}.
+[160,132,45,36] :: Capital {m}.
+[255,132,35,36] :: Small {n}.
+[320,132,40,36] :: Capital {n}.
+Trace in the air. Trace and write.
+Read and match the small and capital letters.
+
+@49
+^ Lesson 14. {m}, and {n}.
+Look and say what you see in each picture. Write the missing letters to make a word (for the picture). Now say the missing letters. :: Look and say what you see in each picture. Write the missing letters to make a word. Now say the missing letters.
+Project: Letter craft.
+See the pictures and make your own fun letters.
+
+@50
+^ Lesson 15. Numbers nine and ten.
+What do you see in the picture?
+Look, listen and say. Read the numbers.
+[63,533,475,85] :: Nine.
+[63,633,475,85] :: Ten.
+
+@51
+^ Lesson 15. Numbers nine and ten.
+Trace in the air. Trace and write.
+Count the pictures and write the numbers in the box.
+Read the numbers.
+
+@52
+^ Lesson 15. Numbers nine and ten.
+Look, listen and recite.
+~300,170 One, Two, Three, Four, Five :: One, two, three, four, five.
+~300,220 One, two, three, four, five,
+Once I caught a fish alive.
+Six, seven, eight, nine, ten,
+Then I let it go again.
+Recite and act out the rhyme.
+
+@53
+^ Lesson 16. {o}, and {p}.
+Look at the picture. Say the names of the things and the objects that you see.
+Look, listen and say.
+[63,503,472,47] :: Ox. Small {o}. Ox. Capital {o}.
+[63,552,472,48] :: Oil. Small {o}. Oil. Capital {o}.
+[63,620,472,47] :: Pen. Small {p}. Pen. Capital {p}.
+[63,670,472,50] :: Pot. Small {p}. Pot. Capital {p}.
+
+@54
+^ Lesson 16. {o}, and {p}.
+Listen, say and read.
+[80,112,35,38] :: Small {o}.
+[135,112,40,38] :: Capital {o}.
+[220,112,32,38] :: Small {p}.
+[265,112,32,38] :: Capital {p}.
+Trace in the air. Trace and write.
+Read and match the small and capital letters.
+
+@55
+^ Lesson 16. {o}, and {p}.
+Write the missing letters.
+Project: Letter craft.
+See the pictures and make your own fun letters.
+
+@56
+^ Lesson 17. {q}, and {r}.
+Look at the picture. Say the names of the things and the objects that you see.
+Look, listen and say.
+[83,490,450,47] :: Quilt. Small {q}. Quilt. Capital {q}.
+[83,538,450,48] :: Queen. Small {q}. Queen. Capital {q}.
+[83,604,450,47] :: Ruler. Small {r}. Ruler. Capital {r}.
+[83,653,450,47] :: Rat. Small {r}. Rat. Capital {r}.
+
+@57
+^ Lesson 17. {q}, and {r}.
+Listen, say and read.
+[85,125,38,42] :: Small {q}.
+[148,125,45,42] :: Capital {q}.
+[240,125,30,42] :: Small {r}.
+[300,125,35,42] :: Capital {r}.
+Trace in the air. Trace and write.
+Read and match the small and capital letters.
+
+@58
+^ Lesson 17. {q}, and {r}.
+What do you see in the pictures?
+Write the missing letter to complete the name of who or what you see.
+Project: Letter Craft.
+See the pictures and make your own fun letters.
+
+@59
+^ Lesson 18. {s}, and {t}.
+Look at the picture. Say the names of the things and the objects that you see.
+Look, listen and say.
+[90,496,443,46] :: Sun. Small {s}. Sun. Capital {s}.
+[90,544,443,46] :: Sky. Small {s}. Sky. Capital {s}.
+[90,608,443,46] :: Tomato. Small {t}. Tomato. Capital {t}.
+[90,656,443,46] :: Turtle. Small {t}. Turtle. Capital {t}.
+
+@60
+^ Lesson 18. {s}, and {t}.
+Listen, say and read.
+[90,132,32,38] :: Small {s}.
+[145,132,35,38] :: Capital {s}.
+[225,132,30,38] :: Small {t}.
+[285,132,35,38] :: Capital {t}.
+Trace in the air. Trace and write.
+Read and match the small and capital letters.
+
+@61
+^ Lesson 18. {s}, and {t}.
+Game: Close your eyes. Touch and feel the wooden/plastic letters s / S and t / T. Guess and say which letter it is. Now, open your eyes and write the letter. :: Game. Close your eyes. Touch and feel the wooden or plastic letters {s} and {t}. Guess and say which letter it is. Now, open your eyes and write the letter.
+Project: Letter craft.
+See the pictures and make your own fun letters.
+
+@62
+^ Lesson 19. {u}, {v}, and {w}.
+Look at the picture. Say the names of the things and the objects that you see.
+Look, listen and say.
+[90,458,440,45] :: Umbrella. Small {u}. Umbrella. Capital {u}.
+[90,505,440,45] :: Van. Small {v}. Van. Capital {v}.
+[90,552,440,48] :: Water. Small {w}. Water. Capital {w}.
+Listen, say and read.
+[90,660,100,38] :: Small {u}. Capital {u}.
+[255,660,100,38] :: Small {v}. Capital {v}.
+[420,660,105,38] :: Small {w}. Capital {w}.
+
+@63
+^ Lesson 19. {u}, {v}, and {w}.
+Trace in the air. Trace and write.
+Read and match the small and capital letters.
+
+@64
+^ Lesson 19. {u}, {v}, and {w}.
+Say the name of the thing that you see in each picture. Write the first letter of that word in both the small and capital forms in the given boxes.
+Project: Letter craft.
+See the pictures and make your own fun letters.
+
+@65
+^ Lesson 20. {x}, {y}, and {z}.
+Look at the picture. Say the names of the things and the objects that you see.
+Look, listen and say.
+[63,510,468,65] :: X-ray. Small {x}. X-ray. Capital {x}.
+[63,578,468,65] :: Yoke. Small {y}. Yoke. Capital {y}.
+[63,645,468,68] :: Zebra. Small {z}. Zebra. Capital {z}.
+
+@66
+^ Lesson 20. {x}, {y}, and {z}.
+Listen, say and read.
+[85,106,75,38] :: Small {x}. Capital {x}.
+[200,106,75,38] :: Small {y}. Capital {y}.
+[315,106,70,38] :: Small {z}. Capital {z}.
+Trace in the air. Trace and write.
+Read and match the small and capital letters.
+
+@67
+^ Lesson 20. {x}, {y}, and {z}.
+[68,73,470,56] :: Game. Close your eyes. Touch and feel the wooden or plastic letters {x}, {y} and {z}. Guess and say which letter it is. Now open your eyes and write the letter.
+Project: Letter craft.
+See the pictures and make your own fun letters.
+[75,395,330,30] :: Read from {a} to {z}.
+[75,423,455,42] :: {a}, {b}, {c}, {d}, {e}.
+[75,488,455,42] :: {f}, {g}, {h}, {i}, {j}, {k}.
+[75,553,455,42] :: {l}, {m}, {n}, {o}, {p}.
+[75,618,455,42] :: {q}, {r}, {s}, {t}, {u}.
+[75,683,455,42] :: {v}, {w}, {x}, {y}, {z}.
+
+@68
+^ Lesson 21. Review of {a} to {z}.
+[70,125,420,35] :: Write the letters {a} to {z}, and read.
+
+@69
+Unit - 3 :: Unit 3.
+Classroom Instructions
+
+@70
+^ Lesson 1. Classroom Instructions.
+~130,115 Look, listen and say.
+Good morning, students.
+Good morning, teacher.
+[210,270,75,33] :: Sit down, please.
+[420,170,45,33] :: Thank you.
+~130,462 Look, listen and say.
+Mouri, stand up, please. Now, come here.
+Sure, teacher.
+
+@71
+^ Lesson 1. Classroom Instructions.
+Listen, say and point to the right picture.
+~440,152 Sit down, please.
+Come in, please.
+~440,210 Stand up, please.
+~420,238 Listen, please.
+Come here, please.
+Role play: Follow the model below.
+Teacher : [Enters the class] Good morning, students. :: Teacher: Good morning, students.
+Students : [Stand up from seat] Good morning, teacher. How are you? :: Students: Good morning, teacher. How are you?
+Teacher : I am fine. Thank you. Sit down, please. [Pointing to the seats] :: Teacher: I am fine. Thank you. Sit down, please.
+Students : [Taking the seats] Thank you, teacher. :: Students: Thank you, teacher.
+Teacher: [Pointing to a student named Kazi] Kazi, stand up please. :: Teacher: Kazi, stand up please.
+Kazi : [Stands up] Yes, teacher. :: Kazi: Yes, teacher.
+Teacher: Now, come here [pointing to the front of the classroom] :: Teacher: Now, come here.
+Kazi : Sure, teacher. [Leaves his seat and walks to the front] :: Kazi: Sure, teacher.
+
+@72
+^ Lesson 2. Classroom Instructions.
+~130,118 Look, listen and say.
+Come here.
+Go to your seat.
+[325,222,70,16] :: Thank you.
+~130,464 Look, listen and say.
+Show me your book, please.
+Sure teacher. :: Sure, teacher.
+Open your book, please.
+
+@73
+^ Lesson 2. Classroom Instructions.
+Listen and point to the right picture.
+Show me your book, please.
+Open your book, please.
+Go to your seat, please.
+Open your bag, please.
+Go to the door, please.
+
+@74
+^ Lesson 2. Classroom Instructions.
+Game: Simon says.
+Play the game in pairs. Follow your teacher's instructions.
+Stand up, please.
+Come here, please.
+Sit down, please.
+Go to your seat, please.
+Open your book, please.
+Show me your book, please
+Open your bag, please.
+Go to the door, please.
+Example
+Student A: Simon says, stand up.
+Student B: ( Student B stands up) :: Student B stands up.
+Student A: Simon says, sit down.
+Student B: (Student B sits down). :: Student B sits down.
+Student A: Show me your book, please.
+Student B: (Does not show the book because the instruction did not come with 'Simon says'). :: Student B does not show the book, because the instruction did not come with, Simon says.
+
+@75
+^ Lesson 3. Classroom Instructions.
+~130,135 Look, listen and say.
+Look at the board.
+Look at the picture.
+~130,445 Look, listen and say.
+Say 'A' with me. :: Say, {a}, with me.
+Write 'A', please. :: Write, {a}, please.
+
+@76
+^ Lesson 3. Classroom Instructions.
+Listen, say and point to the right picture.
+Look at the picture.
+Look at the board.
+Say, 'A', please. :: Say, {a}, please.
+Look at the number.
+Listen, please.
+Write 'A', please. :: Write, {a}, please.
+
+@77
+^ Lesson 3. Classroom Instructions.
+Review of instructions.
+What does your teacher say when s/he asks you to do the following acts? :: What does your teacher say when she asks you to do the following acts?
+~130,450 Look, listen and say.
+[135,483,50,18] :: Head.
+[455,461,36,18] :: Hair.
+[452,485,35,18] :: Eye.
+[133,501,35,18] :: Ear.
+[448,504,40,18] :: Nose.
+[133,520,45,18] :: Neck.
+[432,522,58,18] :: Mouth.
+[133,539,76,18] :: Shoulders.
+[438,547,52,18] :: Chest.
+[133,562,40,18] :: Arm.
+[438,587,48,18] :: Hand.
+[435,621,53,18] :: Finger.
+[140,653,45,18] :: Knee.
+[452,661,33,18] :: Leg.
+[448,707,42,18] :: Toes.
+
+@78
+^ Lesson 3. Classroom Instructions.
+Sing the song:
+The Song
+~285,277 Head,
+~285,311 Shoulders, knees and toes
+~285,345 Knees and toes
+~285,379 Head,
+~285,413 Shoulders, knees and toes
+~285,447 Knees and toes
+And eyes
+And ears
+And mouth and nose
+~285,583 Head,
+~285,617 Shoulders, knees and toes
+~285,651 Knees and toes.
+
+@79
+Unit - 4 :: Unit 4.
+Questions and Answers
+
+@80
+^ Lesson 1. Self introduction.
+Look, listen and say.
+Hi ! I'm your English teacher. What's your name?
+[375,157,80,17] :: Hi, I'm Rita.
+Ask and answer.
+Hi ! I'm Nue Ching. What's your name?
+Hi , Nue Ching. I'm Nafis.
+Chain drill.
+Hi, I'm (own name). :: Student one: Hi, I'm, your own name.
+~100,593 What's your name?
+[115,608,85,15] :: Student two: Hi, I'm, blank.
+~100,638 What's your name?
+[115,653,85,15] :: Student three: Hi, I'm, blank.
+~100,683 What's your name?
+
+@81
+^ Lesson 2. In the Village.
+What do you see in the picture? Say the names of the things that you see.
+
+@82
+^ Lesson 2. In the Village.
+Look, listen and say.
+[68,154,78,16] :: What's this?
+[266,233,44,16] :: A river.
+Point and look. Ask and answer in pairs.
+[90,500,76,16] :: What's this?
+[200,500,54,16] :: A house.
+[302,500,76,16] :: What's this?
+[417,500,46,16] :: A boat.
+
+@83
+^ Lesson 3. In the City.
+What do you see in the picture? Say the names of the things and the objects that you see.
+
+@84
+^ Lesson 3. In the City.
+Look, listen and say.
+[68,155,76,16] :: What's this?
+[454,230,82,34] :: A zebra crossing.
+Point and look. Ask and answer in pairs.
+[90,500,74,16] :: What's this?
+a footpath :: A footpath.
+[302,500,76,16] :: What's this?
+[420,500,40,16] :: A bus.
+
+@85
+^ Lesson 4. At Village Home.
+What do you see in the picture? Say the names of the things and the objects that you see.
+
+@86
+^ Lesson 4. At Village Home.
+Look, listen and say.
+[70,191,78,16] :: What's this?
+[235,277,45,16] :: A mat.
+Say the names of some of the things you find in your home.
+
+@87
+^ Lesson 5. In the Classroom.
+What do you see in the classroom? Say the names of what you see.
+
+@88
+^ Lesson 5. In the Classroom.
+Look, listen and say.
+[68,157,76,16] :: What's this?
+[288,235,50,16] :: A table.
+Point and look. Ask and answer in pairs.
+[90,497,76,16] :: What's this?
+[202,497,48,16] :: A book.
+[303,497,77,16] :: What's this?
+[422,497,40,16] :: A pen.
+
+@89
+^ Lesson 6. Review Lesson.
+Game: Pick up a flashcard and say what is shown on this.
+~90,462 Game:
+Throw a ball and ask the question: :: Teacher and students. Throw a ball and ask the question.
+Hi, I'm What's your name? :: Hi, I'm, blank. What's your name?
+The student who gets the ball, will answer the question.
+Draw an object or animal you find in your village or city and colour it. Display your picture in your classroom.
+
+@90
+Unit - 5 :: Unit 5.
+Rhymes and Sounds
+
+@91
+^ Lesson 1. Animal Sounds.
+Look at the pictures. Do you know these animals?
+Can you tell their names?
+Song: Listen and repeat.
+~165,358 Animal Sounds :: Animal Sounds.
+The dog says woof,
+Woof, woof, woof.
+The cat says meow.
+Meow, meow, meow.
+The duck says quack,
+Quack, quack, quack.
+The hen says cluck,
+Cluck, cluck, cluck.
+The mouse says squeak,
+Squeak, squeak, squeak.
+The cow says moo,
+Moo, moo, moo.
+
+@92
+^ Lesson 1. Animal Sounds.
+These are the sounds that the animals make
+And I can make these sounds too
+Woof, woof, woof
+Meow, meow, meow
+Quack, quack, quack
+Cluck, cluck, cluck
+Squeak, squeak, squeak
+Moo, moo, moo oooo. :: Moo, moo, moooo.
+Get into small groups. One member shows an animal picture, other members make its sound.
+Pairwork: Listen to what an animal says. Then say the sound, e.g. :: Pair work. Listen to what an animal says. Then say the sound. For example.
+[190,351,90,33] :: The cat says, meow.
+[320,352,98,33] :: Meow, meow, meow.
+[188,490,94,33] :: The dog says, woof.
+[328,490,86,33] :: Woof, woof, woof.
+[188,573,94,33] :: The cat says, meow.
+[310,573,100,33] :: Meow, meow, meow.
+Sing the song with your teacher in chorus.
+
+@93
+^ Lesson 1. Animal Sounds.
+Look, point and say.
+a dog :: A dog.
+a cow :: A cow.
+a duck :: A duck.
+a mouse :: A mouse.
+a cat :: A cat.
+a hen :: A hen.
+Listen and answer.
+~200,317 Stand up. Go to the board. :: Teacher: Stand up. Go to the board.
+~200,340 What's this (pointing to an animal, e.g. a cow)? :: What's this?
+~180,364 a cow :: Student: A cow.
+~190,388 Make its sound. :: Teacher: Make its sound.
+Moo, moo, moo. :: Student: Moo, moo, moo.
+~200,546 Stand up. Go to the board. :: Student one: Stand up. Go to the board.
+~200,570 What's this (pointing to an animal, e.g. a cat)? :: What's this?
+~180,594 a cat :: Student two: A cat.
+~190,617 Make its sound. :: Student one: Make its sound.
+Meow, meow, meow. :: Student two: Meow, meow, meow.
+
+@94
+^ Lesson 2. Where Do You Live?
+Look at the pictures and say the names.
+Repeat the names after your teacher.
+a rabbit :: A rabbit.
+a cow :: A cow.
+a lion :: A lion.
+a monkey :: A monkey.
+a spider :: A spider.
+Teacher points to a picture and students say the name in chorus.
+Listen to the rhyme. Repeat after your teacher.
+Father Rabbit, Father Rabbit, where are you?
+~120,503 Here I am.
+~150,527 Where do you live?
+I live in a burrow
+Mummy Cow, Mummy Cow, where are you?
+~120,633 Here I am.
+~150,657 Where do you live?
+I live in a cowshed.
+
+@95
+^ Lesson 2. Where Do You Live?
+Brother Lion, Brother Lion, where are you?
+~105,118 Here I am.
+~130,146 Where do you live?
+I live in a den.
+Sister Parrot, Sister Parrot, where are you?
+~105,222 Here I am.
+~130,250 Where do you live?
+I live in a nest.
+Baby Spider, Baby Spider, where are you?
+~105,321 Here I am.
+~130,348 Where do you live?
+I live in my web.
+Dear Friend, Dear Friend, where are you?
+~105,436 Here I am.
+~130,464 Where do you live?
+I live in our house.
+Listen to the first line and say the second one. Next , listen to the third line and say the fourth.
+Work in groups of four. One group asks and the other group answer. By taking turns complete reciting the rhyme.
+
+@96
+^ Lesson 3. A Family Tree.
+Look at the pictures. Who are they?
+Grandmother :: Grandmother.
+Sister :: Sister.
+Brother :: Brother.
+Mother :: Mother.
+Father :: Father.
+Grandfather :: Grandfather.
+
+@97
+^ Lesson 3. A Family Tree.
+Look at the tree. Ask and answer.
+Who is this? :: Teacher: Who is this?
+Ss: Father :: Students: Father.
+Now draw your own family tree and colour it.
+Say who is in each circle.
+[262,710,66,24] :: The end.

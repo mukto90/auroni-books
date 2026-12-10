@@ -1,6 +1,7 @@
 // pages        = pages in the PDF
 // numberOffset = PDF page minus the number printed on that page
 // contents     = PDF page that holds the table of contents
+// audio        = can be read aloud (see scripts/make-audio.py)
 export const books = [
   {
     id: 'bangla',
@@ -20,6 +21,7 @@ export const books = [
     pages: 98,
     numberOffset: 5,
     contents: 5,
+    audio: true,
     aspect: 691.2 / 526.267,
     color: '#1d7c47',
     spine: '#1f8a4e',
