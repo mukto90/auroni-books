@@ -295,7 +295,7 @@ h1 span {
   width: var(--w);
   height: calc(var(--w) * 1.315);
   transform-style: preserve-3d;
-  transform: rotateY(27deg);
+  transform: rotateY(-27deg);
   transform-origin: 50% 50%;
   transition: transform 0.5s var(--spring);
   z-index: 1;
@@ -303,7 +303,7 @@ h1 span {
 
 .shelf a:hover .book,
 .shelf a:focus-visible .book {
-  transform: translateY(-16px) rotateY(-4deg) rotate(-2deg) scale(1.06);
+  transform: translateY(-16px) rotateY(4deg) rotate(2deg) scale(1.06);
 }
 
 .side {
@@ -799,6 +799,176 @@ h1 span {
   border-radius: 2px;
 }
 
+/* ---------- drawing ---------- */
+
+.btn.pink {
+  background: linear-gradient(#ff6f9f, var(--pink));
+  color: #fff;
+  box-shadow: 0 4px 0 #a82a57, 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+#clear.sure {
+  background: #e53935;
+  color: #fff;
+  box-shadow: 0 4px 0 #9b1c1a;
+  animation: bump 0.35s var(--spring);
+}
+
+#stage canvas.drawing,
+#stage canvas.drawing:active {
+  cursor: crosshair;
+}
+
+#reader.drawing .dock,
+#reader.drawing #hint:not(.alert) {
+  display: none;
+}
+
+#reader.drawing #hint.alert {
+  top: 68px;
+  bottom: auto;
+}
+
+#palette {
+  --pen: #ec407a;
+  position: absolute;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  translate: -50% 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(860px, calc(100% - 24px));
+  padding: 10px 14px 14px;
+  border-radius: 24px;
+  background: rgba(255, 240, 216, 0.94);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  animation: from-bottom 0.45s var(--spring);
+}
+
+#palette .row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+
+.tools,
+.sizes,
+.colors {
+  display: flex;
+  align-items: center;
+}
+
+.tools {
+  gap: 4px;
+}
+
+.tool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 54px;
+  padding: 4px 0 1px;
+  border-radius: 14px;
+  background: transparent;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.3;
+  transition:
+    transform 0.25s var(--spring),
+    background 0.2s;
+}
+
+.tool svg {
+  width: 28px;
+  height: 35px;
+}
+
+.tool[aria-pressed='true'] {
+  background: #fff;
+  transform: translateY(-5px) scale(1.08);
+  box-shadow: 0 4px 0 var(--edge);
+}
+
+.sizes {
+  gap: 4px;
+}
+
+.size {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: transparent;
+}
+
+.size i {
+  display: block;
+  border-radius: 50%;
+  background: var(--pen);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+
+.size[aria-pressed='true'] {
+  background: #fff;
+  box-shadow: 0 3px 0 var(--edge);
+}
+
+.colors {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.swatch {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition: transform 0.25s var(--spring);
+}
+
+.swatch:hover {
+  transform: scale(1.12);
+}
+
+.swatch[aria-pressed='true'],
+.swatch.any.on {
+  transform: scale(1.25);
+  box-shadow: 0 0 0 3px var(--ink);
+}
+
+.swatch.any {
+  background: conic-gradient(#f44, #fd3, #4c5, #3cd, #46f, #c4e, #f44);
+}
+
+.swatch.any.on {
+  background: radial-gradient(circle, var(--pen) 0 52%, transparent 56%), conic-gradient(#f44, #fd3, #4c5, #3cd, #46f, #c4e, #f44);
+}
+
+.swatch input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
 /* ---------- small screens ---------- */
 
 @media (max-width: 640px) {
@@ -834,6 +1004,42 @@ h1 span {
     bottom: 138px;
   }
 
+  #palette {
+    gap: 8px;
+    padding: 8px 8px 10px;
+  }
+
+  #palette .row {
+    justify-content: center;
+  }
+
+  .tools {
+    width: 100%;
+    justify-content: space-around;
+  }
+
+  .tool span {
+    display: none;
+  }
+
+  .tool {
+    padding-bottom: 4px;
+  }
+
+  .size {
+    width: 34px;
+    height: 34px;
+  }
+
+  .colors {
+    gap: 8px;
+  }
+
+  .swatch {
+    width: 28px;
+    height: 28px;
+  }
+
   .arrow {
     width: 40px;
     height: 40px;
@@ -861,6 +1067,77 @@ h1 span {
   .shelf h2 {
     margin-top: 24px;
     font-size: 0.95rem;
+  }
+}
+
+/* a phone on its side: keep the drawing tools low so there is room to draw */
+@media (max-height: 520px) {
+  #palette {
+    gap: 5px;
+    padding: 5px 10px 8px;
+  }
+
+  #palette .row {
+    justify-content: center;
+    gap: 4px 12px;
+  }
+
+  #palette .tools {
+    width: auto;
+    gap: 2px;
+  }
+
+  #palette .tool {
+    width: 38px;
+    padding: 2px 0;
+  }
+
+  #palette .tool span,
+  #palette .btn span {
+    display: none;
+  }
+
+  #palette .tool svg {
+    width: 22px;
+    height: 28px;
+  }
+
+  #palette .size {
+    width: 30px;
+    height: 30px;
+  }
+
+  #palette .btn {
+    min-width: 40px;
+    height: 34px;
+    padding: 0 9px;
+  }
+
+  #palette .swatch {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* very narrow phones: sizes and buttons share one row */
+@media (max-width: 360px) {
+  #palette .row {
+    gap: 6px;
+  }
+
+  #palette .size {
+    width: 28px;
+  }
+
+  #palette .btn {
+    min-width: 38px;
+    height: 38px;
+    padding: 0 8px;
+  }
+
+  #palette .swatch {
+    width: 24px;
+    height: 24px;
   }
 }
 

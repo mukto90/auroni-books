@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { sound } from './sound.js';
 import { PageCache, endpaperTexture, edgeTexture, woodTexture, shadowTexture } from './textures.js';
 import { closedBook, bookLights } from './closedBook.js';
+import { Ink } from './ink.js';
 
 /*
  * A book lying on a table. The spine is the line x = 0, one page is 1 unit wide.
@@ -84,7 +85,7 @@ const vertexShader = /* glsl */ `
 const fragmentShader = /* glsl */ `
   #define HALF_TURN 3.14159265
   uniform int uKind;
-  uniform sampler2D map, backMap;
+  uniform sampler2D map, backMap, ink, backInk;
   uniform float uHard, uAngle, uFold, uR, uShade, uHalfH;
   uniform vec2 uP, uN;
   varying vec2 vUv;
@@ -98,6 +99,10 @@ const fragmentShader = /* glsl */ `
     vec3 front3 = texture2D(map, vUv).rgb;
     vec3 back3 = texture2D(backMap, vec2(1.0 - vUv.x, vUv.y)).rgb;
     vec3 col = front ? front3 : back3;
+    vec4 mark = texture2D(ink, vUv);
+    vec4 backMark = texture2D(backInk, vec2(1.0 - vUv.x, vUv.y));
+    vec4 drawn = front ? mark : backMark; // premultiplied alpha
+    col *= 1.0 - drawn.a + drawn.rgb;
 
     vec3 n = normalize(front ? vNormal3 : -vNormal3);
     vec3 light = normalize(vec3(-0.35, 0.45, 0.82));
@@ -125,8 +130,25 @@ const fragmentShader = /* glsl */ `
   }
 `;
 
+/** A see-through sheet over a cover of the shut book that carries its drawings. */
+function inkSheet(height, texture) {
+  return new THREE.Mesh(
+    new THREE.PlaneGeometry(W, height),
+    new THREE.ShaderMaterial({
+      uniforms: { map: { value: texture } },
+      vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: 'uniform sampler2D map; varying vec2 vUv; void main() { gl_FragColor = texture2D(map, vUv); }',
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.CustomBlending,
+      blendSrc: THREE.DstColorFactor,
+      blendDst: THREE.OneMinusSrcAlphaFactor,
+    }),
+  );
+}
+
 export class Book3D {
-  constructor(container, { book, pageUrl, startFace = 0, arrived = false, insets, onChange, onFinish }) {
+  constructor(container, { book, pageUrl, startFace = 0, arrived = false, insets, onChange, onFinish, onInk }) {
     this.book = book;
     this.onChange = onChange;
     this.onFinish = onFinish;
@@ -169,6 +191,8 @@ export class Book3D {
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 60);
     this.cache = new PageCache(pageUrl);
+    this.ink = new Ink(book.id, book.aspect, onInk);
+    this.pen = null; // set while drawing: { tool, color, size }
     this.endFront = endpaperTexture('front', book.aspect, book.color);
     this.endBack = endpaperTexture('back', book.aspect, book.color);
 
@@ -182,11 +206,17 @@ export class Book3D {
       frontUrl: pageUrl(1),
       backUrl: pageUrl(book.pages),
     });
+    this.coverInk = [inkSheet(this.H, this.ink.blank), inkSheet(this.H, this.ink.blank)];
+    this.coverInk[0].position.z = SHUT / 2 + 0.003;
+    this.coverInk[1].position.z = -SHUT / 2 - 0.003;
+    this.coverInk[1].rotation.y = Math.PI;
+    this.model.add(...this.coverInk);
     this.scene.add(this.model, ...bookLights());
     this.listen();
 
     this.observer = new ResizeObserver(() => this.resize(container));
     this.observer.observe(container);
+    this.container = container;
     this.resize(container);
     this.setFace(startFace);
 
@@ -248,6 +278,8 @@ export class Book3D {
           uKind: { value: kind },
           map: { value: this.cache.blank },
           backMap: { value: this.cache.blank },
+          ink: { value: this.ink.blank },
+          backInk: { value: this.ink.blank },
         },
       });
       const geometry = new THREE.PlaneGeometry(W, H, segX, segY).translate(offsetX, 0, 0);
@@ -354,9 +386,9 @@ export class Book3D {
     return !this.turn && (this.turned === 0 || this.turned === this.leaves);
   }
 
-  /** Shown at an angle so the spine and thickness can be seen. */
+  /** Shown tilted to the right so its thickness can be seen. */
   restPose() {
-    return { yaw: this.turned === 0 ? 0.5 : -0.5, pitch: -0.12 };
+    return { yaw: -0.5, pitch: -0.12 };
   }
 
   /** Before opening, lay the book flat. Returns true if `then` has to wait for that. */
@@ -403,7 +435,7 @@ export class Book3D {
     if (this.gesture?.mode === 'spin') return;
     // zooming in on a cover needs it flat; otherwise drift to wherever it is headed
     const flat = Math.round(this.pose.yaw / (2 * Math.PI)) * 2 * Math.PI;
-    const goal = this.zoom > 1.05 ? { yaw: flat, pitch: 0 } : this.poseGoal;
+    const goal = this.zoom > 1.05 || this.pen ? { yaw: flat, pitch: 0 } : this.poseGoal;
     if (goal) {
       const k = 1 - Math.exp(-dt * 6);
       this.pose.yaw = lerp(this.pose.yaw, goal.yaw, k);
@@ -422,7 +454,7 @@ export class Book3D {
   /** A shut book left alone drifts gently, as if held in the air. */
   stepFloat(now, dt) {
     const alone =
-      this.isShut && !this.calm && !this.opening && !this.gesture && !this.poseGoal && this.zoom <= 1.05 &&
+      this.isShut && !this.calm && !this.pen && !this.opening && !this.gesture && !this.poseGoal && this.zoom <= 1.05 &&
       Math.abs(this.spin.yaw) < 0.05 && now - this.lastInput > 900;
     this.idle = lerp(this.idle, alone ? 1 : 0, 1 - Math.exp(-dt * (alone ? 1.2 : 9)));
     this.float.yaw = Math.sin(now / 1150) * 0.09 * this.idle;
@@ -449,6 +481,7 @@ export class Book3D {
   }
 
   next() {
+    this.endStroke();
     this.lastInput = performance.now();
     this.finishTurn();
     this.resetZoom();
@@ -463,6 +496,7 @@ export class Book3D {
   }
 
   prev() {
+    this.endStroke();
     this.lastInput = performance.now();
     this.finishTurn();
     this.resetZoom();
@@ -477,6 +511,7 @@ export class Book3D {
   }
 
   goTo(face) {
+    this.endStroke();
     this.lastInput = performance.now();
     this.finishTurn();
     this.resetZoom();
@@ -522,6 +557,98 @@ export class Book3D {
     }
   }
 
+  /* ---------- drawing ---------- */
+
+  /** Pass a pen to start drawing, or null to go back to reading. */
+  setPen(pen) {
+    const was = this.pen;
+    this.endStroke();
+    this.pen = pen ? { ...pen } : null;
+    this.canvas.classList.toggle('drawing', !!pen);
+    this.canvas.classList.remove('corner');
+    this.hover = null;
+    if (pen && !was) {
+      this.finishTurn();
+      this.opening = null;
+      this.stopFloating();
+    } else if (!pen && was) {
+      // zoomed in, a swipe only slides the view; zoom out so it turns pages again
+      this.resetZoom();
+      if (this.isShut) this.poseGoal = this.restPose();
+    }
+  }
+
+  /** Both pages lying open, or the one cover showing. */
+  spread() {
+    if (this.turned === 0) return [0];
+    if (this.turned === this.leaves) return [this.faces - 1];
+    return [this.turned * 2 - 1, this.turned * 2];
+  }
+
+  /** The faces the reader can see right now: a narrow screen shows one page. */
+  visibleFaces() {
+    const open = this.turned > 0 && this.turned < this.leaves;
+    return this.portrait && open ? [this.face] : this.spread();
+  }
+
+  get canUndo() {
+    return this.ink.lastChange(this.spread()) >= 0;
+  }
+
+  clearDrawing() {
+    this.finishTurn();
+    this.ink.clear(this.visibleFaces());
+  }
+
+  undoDrawing() {
+    this.ink.undo(this.spread());
+  }
+
+  /**
+   * Which page is under the pointer, and where on it (u across, v up, 0..1).
+   * With `lock`, only that face counts, and the point may run off its edge.
+   */
+  paperAt(e, lock) {
+    if (this.isShut) {
+      if (lock === undefined) {
+        const hit = this.raycast(e).intersectObject(this.model, true)[0];
+        const which = this.coverInk.indexOf(hit?.object);
+        return which < 0 ? null : { face: which === 0 ? 0 : this.faces - 1, u: hit.uv.x, v: hit.uv.y };
+      }
+      const sheet = this.coverInk[lock === 0 ? 0 : 1];
+      const ray = this.raycast(e).ray.applyMatrix4(sheet.matrixWorld.clone().invert());
+      const p = ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), new THREE.Vector3());
+      return p && { face: lock, u: p.x / W + 0.5, v: p.y / this.H + 0.5 };
+    }
+    if (this.turn) return null;
+    const { ray } = this.raycast(e);
+    const onPlane = (z) => ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 0, 1), -z), new THREE.Vector3());
+    // even faces are on the right, odd ones on the left
+    const right = lock === undefined ? onPlane(0).x > 0 : lock % 2 === 0;
+    const pile = right ? this.leaves - this.turned : this.turned;
+    const face = right ? this.turned * 2 : this.turned * 2 - 1;
+    if (!pile || (lock !== undefined && lock !== face)) return null;
+    const p = onPlane((STACK * pile) / this.leaves + 0.002);
+    const u = right ? p.x / W : 1 + p.x / W;
+    const v = p.y / this.H + 0.5;
+    if (lock === undefined && (u < 0 || u > 1 || v < 0 || v > 1)) return null;
+    return { face, u, v };
+  }
+
+  startStroke(e) {
+    this.finishTurn();
+    const hit = this.paperAt(e);
+    if (!hit) return null;
+    this.ink.begin(hit.face, this.pen, hit.u, hit.v);
+    return { mode: 'draw', face: hit.face, time: e.timeStamp };
+  }
+
+  endStroke() {
+    if (this.gesture?.mode !== 'draw') return;
+    this.ink.end();
+    this.gesture = null;
+  }
+
   /* ---------- turning ---------- */
 
   beginTurn(dir, cornerY) {
@@ -558,7 +685,7 @@ export class Book3D {
 
   /** Which corner should be lifting on its own right now, if any. */
   wantedPeek(now) {
-    if (this.calm || this.zoom > 1.05 || this.turned <= 0 || this.turned >= this.leaves) return null;
+    if (this.calm || this.pen || this.zoom > 1.05 || this.turned <= 0 || this.turned >= this.leaves) return null;
     let want = this.hover;
     if (!want) {
       // once per book, show that the corner can be pulled
@@ -688,7 +815,7 @@ export class Book3D {
     return [x, y];
   }
 
-  /* ---------- drawing ---------- */
+  /* ---------- rendering ---------- */
 
   updateBook() {
     const t = this.turn;
@@ -703,6 +830,8 @@ export class Book3D {
       if (!visible) return;
       mesh.material.uniforms.map.value = this.shownTexture(front);
       mesh.material.uniforms.backMap.value = this.shownTexture(back ?? front);
+      mesh.material.uniforms.ink.value = this.ink.texture(front);
+      mesh.material.uniforms.backInk.value = this.ink.texture(back ?? front);
     };
     set(this.leftPage, leftLeaves > 0, leftFace);
     set(this.rightPage, rightLeaves > 0, rightFace);
@@ -753,6 +882,8 @@ export class Book3D {
     const shut = this.isShut;
     this.model.visible = shut;
     if (shut) {
+      this.coverInk[0].material.uniforms.map.value = this.ink.texture(0);
+      this.coverInk[1].material.uniforms.map.value = this.ink.texture(this.faces - 1);
       for (const mesh of [this.leftPage, this.rightPage, this.sheet, ...Object.values(this.stacks), ...Object.values(this.boards)]) {
         mesh.visible = false;
       }
@@ -804,7 +935,7 @@ export class Book3D {
     const usable = Math.max(0.5, 1 - (top + bottom) / height);
     const fit = Math.max((this.H + 0.12) / (2 * tan * usable), frame.width / (2 * tan * this.camera.aspect));
     // a shut book is held at an angle and needs more room around it
-    const room = this.isShut && this.zoom <= 1.05 ? 1.16 : 1;
+    const room = this.isShut && !this.pen && this.zoom <= 1.05 ? 1.16 : 1;
     // step back a little while a cover is swinging up towards the camera
     const dist = ((fit * room) / this.zoom) * (t?.hard ? 1 + 0.14 * Math.sin(Math.acos(clamp(t.x / W, -1, 1))) : 1);
     // the bottom bar is taller than the top one, so nudge the book upwards
@@ -813,7 +944,7 @@ export class Book3D {
       x: frame.x + this.pan.x,
       y: this.pan.y - nudge,
       dist,
-      tilt: this.zoom > 1.05 ? 0 : this.portrait ? 0.12 : 0.27,
+      tilt: this.zoom > 1.05 || this.pen ? 0 : this.portrait ? 0.12 : 0.27,
     };
   }
 
@@ -824,19 +955,25 @@ export class Book3D {
     this.stepPeek(now, dt);
     this.stepPose(now, dt);
     this.stepFloat(now, dt);
+    this.ink.update();
     this.updateBook();
 
     const goal = this.desiredView();
     const k = 1 - Math.exp(-dt * 7);
     for (const key of ['x', 'y', 'dist', 'tilt']) this.view[key] = lerp(this.view[key], goal[key], k);
     const { x, y, dist, tilt } = this.view;
-    const lean = this.zoom > 1.05 ? 0 : 1;
+    const lean = this.zoom > 1.05 || this.pen ? 0 : 1;
     const ax = this.tiltMouse.x * 0.07 * lean;
     const ay = tilt - this.tiltMouse.y * 0.05 * lean;
     this.camera.position.set(x + Math.sin(ax) * dist, y - Math.sin(ay) * dist, Math.cos(ay) * Math.cos(ax) * dist);
     this.camera.lookAt(x, y, 0.04);
     this.renderer.render(this.scene, this.camera);
     this.raf = requestAnimationFrame(this.frame);
+  }
+
+  /** Call when the buttons over the table change size. */
+  refreshInsets() {
+    this.inset = this.insets();
   }
 
   resize(container) {
@@ -940,9 +1077,17 @@ export class Book3D {
     this.spin = { yaw: 0, pitch: 0 };
     if (this.pointers.size === 2) {
       if (this.gesture?.mode === 'turn') this.release(false);
+      if (this.gesture?.mode === 'draw') {
+        // a line only just begun, or going nowhere, was really the first finger of a pinch
+        e.timeStamp - this.gesture.time < 250 || this.ink.dab ? this.ink.cancel() : this.ink.end();
+      }
       this.gesture = null;
       const [a, b] = [...this.pointers.values()];
-      this.pinch = { gap: Math.hypot(a.x - b.x, a.y - b.y) || 1, zoom: this.zoom };
+      this.pinch = { gap: Math.hypot(a.x - b.x, a.y - b.y) || 1, zoom: this.zoom, x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      return;
+    }
+    if (this.pen) {
+      this.gesture = this.startStroke(e);
       return;
     }
     this.gesture = {
@@ -972,10 +1117,27 @@ export class Book3D {
     if (this.pinch && this.pointers.size === 2) {
       const [a, b] = [...this.pointers.values()];
       this.setZoom((this.pinch.zoom * Math.hypot(a.x - b.x, a.y - b.y)) / this.pinch.gap);
+      // two fingers also slide the page around, since one finger may be busy drawing
+      const x = (a.x + b.x) / 2;
+      const y = (a.y + b.y) / 2;
+      if (this.zoom > 1.05) {
+        this.pan.x -= (x - this.pinch.x) / this.scale;
+        this.pan.y += (y - this.pinch.y) / this.scale;
+        this.clampPan();
+      }
+      Object.assign(this.pinch, { x, y });
       return;
     }
     const g = this.gesture;
     if (!g) return;
+    if (g.mode === 'draw') {
+      const fine = e.getCoalescedEvents?.();
+      for (const event of fine?.length ? fine : [e]) {
+        const hit = this.paperAt(event, g.face);
+        if (hit) this.ink.add(hit.u, hit.v);
+      }
+      return;
+    }
     const now = performance.now();
     const stepX = e.clientX - g.x;
     const stepY = e.clientY - g.y;
@@ -1006,7 +1168,7 @@ export class Book3D {
   }
 
   cornerAt(e) {
-    if (this.zoom > 1.05 || this.portrait || this.turned <= 0 || this.turned >= this.leaves) return null;
+    if (this.pen || this.zoom > 1.05 || this.portrait || this.turned <= 0 || this.turned >= this.leaves) return null;
     const at = this.toWorld(e);
     for (const dir of [1, -1]) {
       for (const cy of [-this.H / 2, this.H / 2]) {
@@ -1048,6 +1210,7 @@ export class Book3D {
     const g = this.gesture;
     this.gesture = null;
     if (!g) return;
+    if (g.mode === 'draw') return this.ink.end();
     if (g.mode === 'turn' && this.turn && !this.turn.anim) {
       const t = this.turn;
       const fresh = performance.now() - g.moved < 90;
@@ -1104,6 +1267,8 @@ export class Book3D {
   }
 
   destroy() {
+    this.ink.end();
+    this.ink.dispose();
     cancelAnimationFrame(this.raf);
     this.abort.abort();
     this.observer.disconnect();

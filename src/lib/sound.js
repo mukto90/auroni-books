@@ -95,7 +95,11 @@ export const sound = {
   },
   toggle() {
     muted = !muted;
-    localStorage.setItem(KEY, muted ? '1' : '0');
+    try {
+      localStorage.setItem(KEY, muted ? '1' : '0');
+    } catch {
+      // storage full: the choice just is not remembered
+    }
     if (!muted) this.pop();
     return muted;
   },

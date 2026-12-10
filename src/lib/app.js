@@ -1,10 +1,12 @@
 import { books } from '../data/books.js';
 import { Book3D } from './book3d.js';
 import { sound } from './sound.js';
+import { TOOLS, SIZES } from './ink.js';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const BOOKMARKS = 'auroni.bookmarks';
 const LAST = 'auroni.last';
+const PEN = 'auroni.pen';
 const $ = (id) => document.getElementById(id);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -15,10 +17,15 @@ const label = $('label');
 const hint = $('hint');
 const preview = $('preview');
 const resume = $('resume');
+const palette = $('palette');
+const clearButton = $('clear');
 
 let current = null; // { book, view }
 let flight = null; // the animation of a book leaving the shelf
 let hintTimer;
+let clearTimer;
+let drawing = false;
+const pen = loadPen();
 
 function bookmarks() {
   try {
@@ -28,8 +35,17 @@ function bookmarks() {
   }
 }
 
+/** Saving must never stop the book working, even when browser storage is full. */
+function store(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // not saved; the drawing tools say when there is no room
+  }
+}
+
 function saveBookmark(id, face) {
-  localStorage.setItem(BOOKMARKS, JSON.stringify({ ...bookmarks(), [id]: face }));
+  store(BOOKMARKS, JSON.stringify({ ...bookmarks(), [id]: face }));
 }
 
 const pageUrl = (book, page) => `${base}books/${book.id}/${String(page).padStart(3, '0')}.webp`;
@@ -54,9 +70,67 @@ function spreadName(book, { face, turned, leaves, portrait }) {
   return b.startsWith('Page') ? b : a;
 }
 
+/* ---------- drawing ---------- */
+
+function loadPen() {
+  const fallback = { tool: 'crayon', color: '#ec407a', size: 1 };
+  try {
+    const saved = { ...fallback, ...JSON.parse(localStorage.getItem(PEN)) };
+    return TOOLS[saved.tool] && SIZES[saved.size] ? saved : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function showPen() {
+  palette.style.setProperty('--pen', pen.color);
+  for (const b of palette.querySelectorAll('[data-tool]')) b.setAttribute('aria-pressed', b.dataset.tool === pen.tool);
+  for (const b of palette.querySelectorAll('[data-size]')) b.setAttribute('aria-pressed', Number(b.dataset.size) === pen.size);
+  let listed = false;
+  for (const b of palette.querySelectorAll('[data-color]')) {
+    const on = b.dataset.color === pen.color;
+    listed ||= on;
+    b.setAttribute('aria-pressed', on);
+  }
+  palette.querySelector('.any').classList.toggle('on', !listed);
+  if (!listed) $('anyColor').value = pen.color;
+}
+
+function changePen(change) {
+  Object.assign(pen, change);
+  store(PEN, JSON.stringify(pen));
+  showPen();
+  if (drawing) current?.view.setPen(pen);
+}
+
+/** Picking a colour while rubbing out means she wants to draw again. */
+function useColor(color) {
+  changePen({ color, ...(pen.tool === 'eraser' && { tool: 'crayon' }) });
+}
+
+function setDrawing(on) {
+  drawing = on && !!current;
+  reader.classList.toggle('drawing', drawing);
+  palette.hidden = !drawing;
+  resetClear();
+  current?.view.setPen(drawing ? pen : null);
+  current?.view.refreshInsets();
+}
+
+function showUndo() {
+  $('undo').disabled = !current?.view.canUndo;
+}
+
+function resetClear() {
+  clearTimeout(clearTimer);
+  clearButton.classList.remove('sure');
+  clearButton.querySelector('span').textContent = 'Clear page';
+}
+
 /* ---------- shelf ---------- */
 
 function showShelf() {
+  setDrawing(false);
   current?.view.destroy();
   current = null;
   flight?.cancel();
@@ -109,7 +183,7 @@ function pickUp(link) {
   shelf.classList.add('leaving');
   flight = book.animate(
     [
-      { transform: 'translate(0px, 0px) scale(1) rotateY(27deg)' },
+      { transform: 'translate(0px, 0px) scale(1) rotateY(-27deg)' },
       { transform: `translate(${dx * 0.35}px, ${dy * 0.35 - 50}px) scale(${1 + (grow - 1) * 0.45}) rotateY(170deg)`, offset: 0.4 },
       { transform: `translate(${dx}px, ${dy}px) scale(${grow}) rotateY(360deg)` },
     ],
@@ -126,8 +200,10 @@ function paintSlider() {
 }
 
 function openBook(book) {
+  setDrawing(false);
   current?.view.destroy();
   current = null;
+  $('undo').disabled = true;
   const arrived = !!flight;
   shelf.hidden = true;
   reader.hidden = false;
@@ -145,7 +221,19 @@ function openBook(book) {
       startFace: mark >= book.pages + 1 ? 0 : mark,
       arrived,
       // room taken by the buttons floating over the table
-      insets: () => ({ top: 68, bottom: reader.querySelector('.dock').offsetHeight + 22 }),
+      insets: () => ({ top: 68, bottom: (drawing ? palette : reader.querySelector('.dock')).offsetHeight + 22 }),
+      onInk: ({ full }) => {
+        showUndo();
+        if (full) {
+          clearTimeout(hintTimer);
+          hint.textContent = 'No room to save more drawings. Clear some pages.';
+          hint.classList.add('alert');
+          hint.classList.remove('gone');
+        } else if (hint.classList.contains('alert')) {
+          hint.classList.remove('alert');
+          hint.classList.add('gone');
+        }
+      },
       onFinish: celebrate,
       onChange: (state) => {
         slider.value = state.face;
@@ -161,8 +249,11 @@ function openBook(book) {
         $('prev').disabled = state.face <= 0;
         $('next').disabled = state.turned >= state.leaves;
         saveBookmark(book.id, state.face);
+        resetClear();
+        showUndo();
+        hint.classList.remove('alert');
         // only a book she is part way through counts as the one to carry on with
-        if (state.face > 0 && state.face < state.faces - 1) localStorage.setItem(LAST, book.id);
+        if (state.face > 0 && state.face < state.faces - 1) store(LAST, book.id);
         const shut = state.turned === 0 || state.turned === state.leaves;
         hint.textContent = shut ? '👆 Tap to open · drag to spin' : '👆 Drag a page corner to turn it';
         hint.classList.toggle('gone', !shut && !first);
@@ -242,6 +333,43 @@ $('zoomIn').addEventListener('click', () => current?.view.zoomBy(1.4));
 $('zoomOut').addEventListener('click', () => current?.view.zoomBy(1 / 1.4));
 $('contents').addEventListener('click', () => current?.view.goTo(current.book.contents));
 
+$('draw').addEventListener('click', () => {
+  sound.pop();
+  setDrawing(true);
+});
+$('done').addEventListener('click', () => {
+  sound.pop();
+  setDrawing(false);
+});
+$('undo').addEventListener('click', () => current?.view.undoDrawing());
+// wiping a page takes two taps, so one stray tap cannot lose a picture
+clearButton.addEventListener('click', () => {
+  if (!current) return;
+  const { view } = current;
+  if (!view.ink.has(view.visibleFaces())) return;
+  if (!clearButton.classList.contains('sure')) {
+    clearButton.classList.add('sure');
+    clearButton.querySelector('span').textContent = 'Tap again';
+    clearTimer = setTimeout(resetClear, 3000);
+    return;
+  }
+  resetClear();
+  sound.grab();
+  view.clearDrawing();
+});
+palette.addEventListener('click', (e) => {
+  const button = e.target.closest('[data-tool], [data-size], [data-color]');
+  if (!button) return;
+  sound.pop();
+  const { tool, size, color } = button.dataset;
+  if (tool) changePen({ tool });
+  else if (size) changePen({ size: Number(size) });
+  else useColor(color);
+});
+// tapping the rainbow again goes back to the colour chosen there last
+for (const type of ['click', 'input']) $('anyColor').addEventListener(type, (e) => useColor(e.target.value));
+showPen();
+
 slider.addEventListener('input', () => {
   paintSlider();
   showPreview();
@@ -267,6 +395,11 @@ $('full').addEventListener('click', () => {
 });
 
 window.addEventListener('keydown', (e) => {
+  if (drawing && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+    e.preventDefault();
+    current.view.undoDrawing();
+    return;
+  }
   // leave browser shortcuts such as Ctrl + and Alt ← alone
   if (!current || e.target === slider || e.ctrlKey || e.metaKey || e.altKey) return;
   const { view } = current;
@@ -274,7 +407,7 @@ window.addEventListener('keydown', (e) => {
   else if (e.key === 'ArrowLeft' || e.key === 'PageUp') view.prev();
   else if (e.key === '+' || e.key === '=') view.zoomBy(1.4);
   else if (e.key === '-') view.zoomBy(1 / 1.4);
-  else if (e.key === 'Escape') location.hash = '';
+  else if (e.key === 'Escape') drawing ? setDrawing(false) : (location.hash = '');
 });
 
 window.addEventListener('hashchange', route);
