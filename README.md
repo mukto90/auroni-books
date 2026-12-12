@@ -30,6 +30,16 @@ npm run build    # output in ./dist
 To serve through Apache at <http://localhost/static/naomi-books/dist/>:
 `BASE=/static/naomi-books/dist npm run build`
 
+## Deploy
+
+Pushing the `deploy` branch builds the site and copies it to the server (`.github/workflows/deploy.yml`):
+
+```bash
+git push origin main:deploy
+```
+
+Repository secrets: `K3B_SERVER_IP`, `K3B_USER`, `K3B_PRIVATE_KEY`, `K3B_BASE_PATH` (folder on the server that is served as the root of the site).
+
 ## Files
 
 - `src/data/books.js` – book list (add a book here and in `scripts/render-pages.sh`)

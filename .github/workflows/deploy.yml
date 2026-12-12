@@ -1,0 +1,64 @@
+# Builds the site and copies it to the server whenever the `deploy` branch is pushed.
+# Secrets (repository Settings > Secrets and variables > Actions):
+#   K3B_SERVER_IP    address of the server
+#   K3B_USER         SSH user on the server
+#   K3B_PRIVATE_KEY  private SSH key of that user (the whole file, including the BEGIN and END lines)
+#   K3B_BASE_PATH    folder on the server that the web server serves as the root of the site
+name: Deploy
+
+on:
+  push:
+    branches: [deploy]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deploy at a time; a newer push waits for the one that is running.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: Copy the site to the server
+        env:
+          SERVER: ${{ secrets.K3B_SERVER_IP }}
+          SSH_USER: ${{ secrets.K3B_USER }}
+          SSH_KEY: ${{ secrets.K3B_PRIVATE_KEY }}
+          TARGET: ${{ secrets.K3B_BASE_PATH }}
+        run: |
+          set -euo pipefail
+          for name in SERVER SSH_USER SSH_KEY TARGET; do
+            [ -n "${!name}" ] || { echo "::error::A secret is missing ($name)"; exit 1; }
+          done
+          test -f dist/index.html
+
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$SERVER" >> ~/.ssh/known_hosts 2>/dev/null
+          export RSYNC_RSH="ssh -i $HOME/.ssh/deploy_key -o BatchMode=yes"
+
+          TARGET="${TARGET%/}"
+          # New and changed files. Nothing on the server is deleted here, so other things in the folder are safe.
+          # --checksum: a fresh checkout has new file times, so compare contents and skip unchanged book pages.
+          rsync -az --checksum --mkpath dist/ "$SSH_USER@$SERVER:$TARGET/"
+          # Scripts and styles have a new name on every build: remove the old ones, only inside _astro/.
+          rsync -az --delete dist/_astro/ "$SSH_USER@$SERVER:$TARGET/_astro/"
+
+      - name: Remove the key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
