@@ -4,6 +4,7 @@
 export const books = [
   {
     id: 'bangla',
+    lang: 'bn', // language of the inside covers
     title: 'আমার বাংলা বই',
     subtitle: 'Bangla',
     pages: 90,
@@ -15,6 +16,7 @@ export const books = [
   },
   {
     id: 'english',
+    lang: 'en', // language of the inside covers
     title: 'English for Today',
     subtitle: 'English',
     pages: 98,
@@ -26,6 +28,7 @@ export const books = [
   },
   {
     id: 'math-bn',
+    lang: 'bn', // language of the inside covers
     title: 'প্রাথমিক গণিত',
     subtitle: 'গণিত',
     pages: 122,
@@ -37,6 +40,7 @@ export const books = [
   },
   {
     id: 'math-en',
+    lang: 'en', // language of the inside covers
     title: 'Elementary Mathematics',
     subtitle: 'Math',
     pages: 122,

@@ -193,8 +193,8 @@ export class Book3D {
     this.cache = new PageCache(pageUrl);
     this.ink = new Ink(book.id, book.aspect, onInk);
     this.pen = null; // set while drawing: { tool, color, size }
-    this.endFront = endpaperTexture('front', book.aspect, book.color);
-    this.endBack = endpaperTexture('back', book.aspect, book.color);
+    this.endFront = endpaperTexture('front', book);
+    this.endBack = endpaperTexture('back', book);
 
     this.buildTable();
     this.buildBook();

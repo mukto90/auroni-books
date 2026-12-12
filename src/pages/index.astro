@@ -48,7 +48,7 @@ const floaters = ['অ', 'A', '১', '★', 'ক', 'B', '২', '♥', 'আ', '3'
 // flags hung along a sagging string
 const flags = Array.from({ length: 17 }, (_, i) => {
   const t = (i + 0.5) / 17;
-  return { x: t * 1000, y: 4 + 4 * 34 * t * (1 - t), color: ['#ff7aa2', '#ffc53d', '#5cc8e8', '#8ed16f', '#b49cf0'][i % 5], i };
+  return { x: t * 1000, y: 4 + 4 * 34 * t * (1 - t), color: ['#ff7aa2', '#ffc53d', '#5cc8e8', '#8ed16f', '#b49cf0'][i % 5] };
 });
 ---
 
@@ -58,7 +58,7 @@ const flags = Array.from({ length: 17 }, (_, i) => {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#3b2418" />
-    <title>Auroni's Bookshelf</title>
+    <title>My Bookshelf</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>" />
   </head>
   <body>
@@ -68,13 +68,14 @@ const flags = Array.from({ length: 17 }, (_, i) => {
       </div>
 
       <svg class="bunting" viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 4 Q500 72 1000 4" fill="none" stroke="#a9744f" stroke-width="2" />
-        {flags.map((f) => <path class="flag" style={`--i:${f.i}`} d={`M${f.x - 20} ${f.y - 2}h40l-20 36z`} fill={f.color} />)}
+        <path class="string" d="M0 4 Q500 72 1000 4" fill="none" stroke="#a9744f" stroke-width="2" />
+        {flags.map((f) => <path class="flag" data-x={f.x} data-y={f.y} d={`M${f.x - 20} ${f.y - 2}h40l-20 36z`} fill={f.color} />)}
       </svg>
 
       <header>
-        <p id="greeting">Hello, Auroni!</p>
-        <h1><span>Auroni's</span> Bookshelf</h1>
+        <p id="greeting">Hello!</p>
+        <h1><span id="owner">My</span> Bookshelf</h1>
+        <button id="rename">✏️ Add your name</button>
       </header>
 
       <button id="resume" hidden>
@@ -108,6 +109,21 @@ const flags = Array.from({ length: 17 }, (_, i) => {
         }
       </ul>
     </main>
+
+    <dialog id="namebox" aria-labelledby="nameTitle">
+      <form method="dialog">
+        <h2 id="nameTitle">What is your name?<span lang="bn">তোমার নাম কী?</span></h2>
+        <label>
+          <span>In English</span>
+          <input id="nameEn" lang="en" maxlength="24" placeholder="Auroni" autocomplete="off" />
+        </label>
+        <label>
+          <span lang="bn">বাংলায়</span>
+          <input id="nameBn" lang="bn" maxlength="24" placeholder="অরণী" autocomplete="off" />
+        </label>
+        <button class="btn wide pink">OK</button>
+      </form>
+    </dialog>
 
     <section id="reader" hidden>
       <div class="room">

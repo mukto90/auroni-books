@@ -2,6 +2,8 @@ import { books } from '../data/books.js';
 import { Book3D } from './book3d.js';
 import { sound } from './sound.js';
 import { TOOLS, SIZES } from './ink.js';
+import { hangBunting } from './bunting.js';
+import { hasName, typedName, saveName } from './student.js';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const BOOKMARKS = 'auroni.bookmarks';
@@ -19,6 +21,7 @@ const preview = $('preview');
 const resume = $('resume');
 const palette = $('palette');
 const clearButton = $('clear');
+const namebox = $('namebox');
 
 let current = null; // { book, view }
 let flight = null; // the animation of a book leaving the shelf
@@ -127,6 +130,38 @@ function resetClear() {
   clearButton.querySelector('span').textContent = 'Clear page';
 }
 
+/* ---------- name ---------- */
+
+/** Opens the name box. Resolves once it is shut; shutting it any way keeps what was typed. */
+function askName() {
+  const { en, bn } = typedName();
+  $('nameEn').value = en;
+  $('nameBn').value = bn;
+  namebox.showModal();
+  return new Promise((resolve) => {
+    namebox.addEventListener(
+      'close',
+      () => {
+        saveName($('nameEn').value, $('nameBn').value);
+        showName();
+        resolve();
+      },
+      { once: true },
+    );
+  });
+}
+
+function showName() {
+  // the shelf is "My Bookshelf" until a name has been typed
+  const { en, bn } = typedName();
+  const name = en || bn;
+  const hour = new Date().getHours();
+  $('greeting').textContent = `Good ${hour < 12 ? 'morning' : hour < 17 ? 'afternoon' : 'evening'}${name && `, ${name}`}!`;
+  $('owner').textContent = name ? `${name}'s` : 'My';
+  document.title = `${$('owner').textContent} Bookshelf`;
+  $('rename').textContent = name ? '✏️ Change name' : '✏️ Add your name';
+}
+
 /* ---------- shelf ---------- */
 
 function showShelf() {
@@ -142,8 +177,7 @@ function showShelf() {
   shelf.classList.remove('leaving');
   document.querySelectorAll('.picked, .opening').forEach((el) => el.classList.remove('picked', 'opening'));
 
-  const hour = new Date().getHours();
-  $('greeting').textContent = `Good ${hour < 12 ? 'morning' : hour < 17 ? 'afternoon' : 'evening'}, Auroni!`;
+  showName();
 
   const marks = bookmarks();
   for (const book of books) {
@@ -166,8 +200,10 @@ function showShelf() {
 
 /** The chosen book spins off the shelf into the middle of the screen. */
 function pickUp(link) {
-  if (document.querySelector('.opening')) return;
+  if (document.querySelector('.opening') || namebox.open) return;
   sound.unlock();
+  // the name goes inside the covers, so it is needed before the first book opens
+  if (!hasName()) return askName().then(() => pickUp(link));
   sound.pop();
   link.classList.add('opening');
   const open = () => (location.hash = link.dataset.book);
@@ -311,8 +347,15 @@ function showPreview() {
 const hidePreview = () => (preview.hidden = true);
 
 function route() {
+  if (namebox.open) namebox.close();
   const book = books.find((b) => `#${b.id}` === location.hash);
-  book ? openBook(book) : showShelf();
+  if (!book) return showShelf();
+  if (hasName()) return openBook(book);
+  // came straight to a book by its address: ask first, over the shelf
+  showShelf();
+  askName().then(() => {
+    if (location.hash === `#${book.id}`) openBook(book);
+  });
 }
 
 document.querySelectorAll('[data-book]').forEach((link) => {
@@ -320,6 +363,11 @@ document.querySelectorAll('[data-book]').forEach((link) => {
     e.preventDefault();
     pickUp(link);
   });
+});
+$('rename').addEventListener('click', () => {
+  sound.unlock();
+  sound.pop();
+  askName();
 });
 resume.addEventListener('click', () => pickUp(document.querySelector(`[data-book="${resume.dataset.id}"]`)));
 
@@ -409,6 +457,8 @@ window.addEventListener('keydown', (e) => {
   else if (e.key === '-') view.zoomBy(1 / 1.4);
   else if (e.key === 'Escape') drawing ? setDrawing(false) : (location.hash = '');
 });
+
+hangBunting(document.querySelector('.bunting'), shelf);
 
 window.addEventListener('hashchange', route);
 route();

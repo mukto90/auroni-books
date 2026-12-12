@@ -1,4 +1,10 @@
 import * as THREE from 'three';
+import { studentName } from './student.js';
+
+const ENDPAPER = {
+  en: { belongs: 'This book belongs to', grade: 'Class One', end: 'The End', praise: (name) => `Well done, ${name}!` },
+  bn: { belongs: 'এই বইটি যার', grade: 'প্রথম শ্রেণি', end: 'শেষ', praise: (name) => `সাবাশ, ${name}!` },
+};
 
 function canvas(w, h, draw) {
   const c = document.createElement('canvas');
@@ -35,7 +41,9 @@ function star(g, x, y, r, color) {
 }
 
 /** The inside of the front or back cover. */
-export function endpaperTexture(which, aspect, color) {
+export function endpaperTexture(which, { aspect, color, lang }) {
+  const words = ENDPAPER[lang];
+  const name = studentName(lang);
   const w = 900;
   const h = Math.round(w * aspect);
   const draw = (g) => {
@@ -60,27 +68,35 @@ export function endpaperTexture(which, aspect, color) {
     g.textAlign = 'center';
     g.fillStyle = '#5a4632';
     const font = (size, weight = 700) => `${weight} ${size}px "Baloo Da 2", cursive`;
+    const room = w - 290; // width inside the name card
+    /** Picks the largest size up to `size` at which a long name still fits. */
+    const fit = (text, size, weight) => {
+      g.font = font(size, weight);
+      const wide = g.measureText(text).width;
+      if (wide > room) g.font = font(Math.floor((size * room) / wide), weight);
+    };
     if (which === 'front') {
       g.font = font(48, 500);
-      g.fillText('This book belongs to', w / 2, by + 110);
-      g.font = font(150, 800);
+      g.fillText(words.belongs, w / 2, by + 110);
+      fit(name, 150, 800);
       g.fillStyle = '#e0457b';
-      g.fillText('Auroni', w / 2, by + 275);
+      g.fillText(name, w / 2, by + 275, room);
       g.font = font(44, 500);
       g.fillStyle = '#5a4632';
-      g.fillText('Class One', w / 2, by + 385);
+      g.fillText(words.grade, w / 2, by + 385);
     } else {
       g.font = font(80, 800);
-      g.fillText('The End', w / 2, by + 140);
-      g.font = font(60);
+      g.fillText(words.end, w / 2, by + 140);
+      fit(words.praise(name), 60);
       g.fillStyle = '#e0457b';
-      g.fillText('Well done, Auroni!', w / 2, by + 270);
+      g.fillText(words.praise(name), w / 2, by + 270, room);
       [-130, 0, 130].forEach((dx) => star(g, w / 2 + dx, by + 370, 44, '#ffbe0b'));
     }
   };
   const texture = canvasTexture(w, h, draw);
-  // redraw once the web font has arrived
-  Promise.all([500, 700, 800].map((weight) => document.fonts.load(`${weight} 48px "Baloo Da 2"`))).then(() => {
+  // redraw once the web font has arrived; the text tells it which alphabets are needed
+  const text = Object.values(words).map((v) => (typeof v === 'function' ? v(name) : v)).join(' ') + name;
+  Promise.all([500, 700, 800].map((weight) => document.fonts.load(`${weight} 48px "Baloo Da 2"`, text))).then(() => {
     draw(texture.image.getContext('2d'));
     texture.needsUpdate = true;
   });
