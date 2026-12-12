@@ -1,7 +1,7 @@
 // The student's name, in English and in Bangla, kept in the browser.
 
 const KEY = 'auroni.name';
-const FALLBACK = { en: 'Auroni', bn: 'অরণী' };
+const FALLBACK = { en: 'Auroni', bn: 'অরণি' };
 
 let memory = null; // used when the browser will not store anything
 

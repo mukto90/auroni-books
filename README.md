@@ -2,7 +2,7 @@
 
 Class One textbooks as 3D books: page peel, hard covers, paper sounds, bookmarks.
 
-The first time a book is opened it asks for the student's name in English and Bangla (default inside the covers: Auroni / অরণী). The shelf says **My Bookshelf** until a name is typed, then shows that name. Change it with the button under the title.
+The first time a book is opened it asks for the student's name in English and Bangla (default inside the covers: Auroni / অরণি). The shelf says **My Bookshelf** until a name is typed, then shows that name. Change it with the button under the title.
 
 Run `npm run dev`, then open <http://localhost:4322/>
 
