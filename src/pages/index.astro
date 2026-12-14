@@ -1,9 +1,13 @@
 ---
+import { GoogleTagManager } from 'astro-gtm';
 import '@fontsource/baloo-da-2/500.css';
 import '@fontsource/baloo-da-2/700.css';
 import '@fontsource/baloo-da-2/800.css';
 import '../styles/app.css';
 import { books } from '../data/books.js';
+
+// The Google Tag Manager container. It is not loaded by `astro dev`, only by the built site.
+const GTM_ID = 'GTM-PQD3VNKF';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
@@ -62,6 +66,7 @@ const flags = Array.from({ length: 17 }, (_, i) => {
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>" />
   </head>
   <body>
+    <GoogleTagManager gtmId={GTM_ID} />
     <main id="shelf">
       <div class="wall" aria-hidden="true">
         {floaters.map((f) => <span style={f.style}>{f.glyph}</span>)}
